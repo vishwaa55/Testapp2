@@ -39,26 +39,25 @@ jobs:
 
       - name: Install dependencies and validate app
         run: |
-          python -m pip install -q --upgrade pip
           pip install -q -r requirements.txt
           python -c "from app.main import app; print('Loaded:', app.title)"
-          pytest --collect-only -q
+          pytest --collect-only -q -W ignore
 
       - name: Run focused functional test
         run: |
           SCENARIO="${{ inputs.scenario || 'coupon-calculation' }}"
           case "$SCENARIO" in
             coupon-calculation)
-              pytest tests/demo/functional/test_coupon_calculation.py -v
+              pytest tests/demo/functional/test_coupon_calculation.py -v --tb=short -W ignore
               ;;
             empty-analytics)
-              pytest tests/demo/functional/test_empty_analytics.py -v
+              pytest tests/demo/functional/test_empty_analytics.py -v --tb=short -W ignore
               ;;
             status-filter)
-              pytest tests/demo/functional/test_order_status_filter.py -v
+              pytest tests/demo/functional/test_order_status_filter.py -v --tb=short -W ignore
               ;;
             pagination)
-              pytest tests/demo/functional/test_pagination.py -v
+              pytest tests/demo/functional/test_pagination.py -v --tb=short -W ignore
               ;;
             *)
               echo "Unknown scenario: $SCENARIO"
