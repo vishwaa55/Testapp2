@@ -18,7 +18,7 @@ def calculate_order_total(
         raise ValueError("Tax rate and coupon discount percentage must be valid non-negative values.")
 
     discount_amount = round(subtotal * (coupon_discount_pct / 100.0), 2)
-    taxable_amount = round(subtotal, 2)
+    taxable_amount = round(subtotal - discount_amount, 2)
     tax_amount = round(taxable_amount * (tax_rate / 100.0), 2)
     final_total = round(taxable_amount + tax_amount, 2)
 
