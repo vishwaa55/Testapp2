@@ -43,8 +43,11 @@ def list_orders(
     page_size: int = 10,
 ) -> Tuple[List[Order], int]:
     """Return a paginated list of orders and the total matching count."""
-    query = db.query(Order).order_by(Order.id.asc())
+    query = db.query(Order)
+    if status is not None:
+        query = query.filter(Order.status == status)
+    query = query.order_by(Order.id.asc())
     total = query.count()
-    offset = max(0, (page - 1) * page_size - 1)
+    offset = max(0, (page - 1) * page_size)
     items = query.offset(offset).limit(page_size).all()
     return items, total

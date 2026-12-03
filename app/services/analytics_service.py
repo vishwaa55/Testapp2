@@ -12,7 +12,10 @@ def get_order_analytics(db: Session) -> dict:
     pending_orders = sum(1 for order in orders if order.status == "pending")
     cancelled_orders = sum(1 for order in orders if order.status == "cancelled")
 
-    completion_rate = round((completed_orders / total_orders) * 100.0, 2)
+    if total_orders == 0:
+        completion_rate = 0.0
+    else:
+        completion_rate = round((completed_orders / total_orders) * 100.0, 2)
 
     return {
         "total_orders": total_orders,

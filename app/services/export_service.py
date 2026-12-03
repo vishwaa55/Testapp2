@@ -21,6 +21,9 @@ def write_exported_file(filename: str, content: str) -> str:
 
 def read_exported_file(filename: str) -> str:
     """Read and return the contents of an exported file."""
-    target_path = os.path.join(EXPORT_DIR, filename)
+    base_dir = os.path.realpath(EXPORT_DIR)
+    target_path = os.path.realpath(os.path.join(base_dir, filename))
+    if os.path.commonpath([base_dir, target_path]) != base_dir or target_path == base_dir:
+        raise ValueError("Invalid export filename.")
     with open(target_path, "r", encoding="utf-8") as handle:
         return handle.read()
